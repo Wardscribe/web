@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Deep Dark Background -->
+  <rect width="256" height="256" rx="56" fill="#050C18"/>
+  
+  <!-- Subtle Border Layering -->
+  <rect width="256" height="256" rx="56" fill="none" stroke="#1C2A45" stroke-width="8"/>
+  <rect width="256" height="256" rx="56" fill="none" stroke="#F59E0B" stroke-width="2" opacity="0.4"/>
+  
+  <!-- Styled 'W' Logo in Amber -->
+  <path d="M50 76 L92 188 L128 114 L164 188 L206 76" fill="none" stroke="#F59E0B" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
