@@ -1,8 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WardScribe Web App (Registry Frontend)
 
-## Getting Started
+This is the official front-end web application for the WardScribe Registry (`wardscribe.io`). It is built using **Next.js 15+ (App Router)** and **Tailwind CSS v4**, designed to provide a stunning, dark-themed interface for browsing, discovering, and analyzing intelligent agents.
 
-First, run the development server:
+## 🚀 Getting Started
+
+First, ensure you have Node.js and npm installed. Then, install the dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
@@ -16,22 +24,44 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎨 Design System & Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The web app strictly adheres to the WardScribe Design System, characterized by:
 
-## Learn More
+- **Core Theme**: Deep dark backgrounds (`#050C18`) with elevated surfaces (`#0D1424`).
+- **Typography**: `Syne` for powerful, modern display headings and `DM Mono` for code snippets, technical tags, and metrics.
+- **Dynamic Semantic Colors**:
+  - `Amber` (`#F59E0B`): General accents, official agents, and primary CTAs.
+  - `Teal` (`#14B8A6`): Data and analysis components.
+  - `Emerald` (`#10B981`): Confidence scoring, successful build metrics, and verification states.
+  - `Rose` (`#F43F5E`): Destructive actions or system faults (e.g., custom 404).
 
-To learn more about Next.js, take a look at the following resources:
+## 📁 Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+web/
+├── src/
+│   ├── app/                # Next.js App Router pages (Landing, /agents, /agents/[id])
+│   │   ├── globals.css     # Tailwind v4 configuration and CSS variables
+│   │   └── layout.tsx      # Global layout, fonts (Syne & DM Mono)
+│   ├── components/         # Reusable UI components (Nav, Footer, AgentCard, TerminalBlock)
+│   ├── lib/
+│   │   ├── mock.ts         # TypeScript models and mock data for Registry
+│   │   └── utils.ts        # Helper functions (e.g., `cn` for Tailwind class merging)
+└── public/                 # Static assets (fonts, icons, etc.)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🧠 Core Features
 
-## Deploy on Vercel
+- **Agent Browser**: Client-side filtering across official/community publishers, LLM compatibilities, and specific capabilities.
+- **Dynamic Routing**: Detailed agent specifications rendered instantly at `/agents/[id]`.
+- **Confidence Tensor Visualizer**: Real-time visual representation of multi-dimensional agent confidence scores (Factual Accuracy, Tool Use, etc.).
+- **Usage Modes**: Easy-to-copy CLI snippets for `ward pull`, `ward deploy`, and `ward compose`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔒 Security
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# web
+All `.env` overrides are strictly ignored from source control. If you require runtime config changes, structure them safely via standard Vercel environment variable settings. No secrets remain embedded in the application bundles.
+
+## 🤝 Contributing
+
+When contributing to the frontend, please ensure adherence to our Tailwind configuration and maintain the usage of our `lib/utils` `cn()` tailwind-merge helper function to prevent styling conflicts.
